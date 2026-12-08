@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mahanama school web cite wolcome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff3cac, #784ba0, #2b86c5, #00f5d4, #ff9a00);
+      background-size: 400% 400%;
+      animation: rainbowBg 12s ease infinite;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes rainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* පාවෙන පාට පාට බෝල (Floating Color Orbs) */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.65;
+      z-index: 0;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 220px;
+      height: 220px;
+      background: #ff0080;
+      top: -40px;
+      left: -40px;
+    }
+
+    .orb-2 {
+      width: 250px;
+      height: 250px;
+      background: #00f5d4;
+      bottom: -50px;
+      right: -40px;
+      animation-delay: 2s;
+    }
+
+    .orb-3 {
+      width: 180px;
+      height: 180px;
+      background: #ffe600;
+      top: 45%;
+      left: 60%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.15); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      padding: 30px 22px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.5s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .g-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: conic-gradient(#ea4335 0deg 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .school-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe600, #ff0080, #00f5d4);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(255, 0, 128, 0.55);
+    }
+
+    .school-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffe600, #ff7eb3, #7afcff, #feff9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.15);
+    }
+
+    .creator {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #090d16;
+      background: linear-gradient(90deg, #00f5d4, #ffe600, #ff6bcb);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 245, 212, 0.35);
+    }
+
+    .sub-text {
+      font-size: 13px;
+      color: #f1f5f9;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fde047;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.
